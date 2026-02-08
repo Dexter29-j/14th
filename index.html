@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tu resteras toujours dans mes souvenirs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff85a2;
+            --soft-pink: #ffb7c5;
+            --bg-color: #fff5f7;
+            --gold: #d4af37;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: radial-gradient(#ffe4e1 1px, transparent 1px);
+            background-size: 30px 30px;
+            overflow-x: hidden;
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--primary-pink);
+            margin-bottom: 10px;
+            text-align: center;
+            filter: drop-shadow(0 0 10px rgba(255,133,162,0.3));
+        }
+
+        .kitty-logo {
+            width: 120px;
+            margin: 10px 0 40px 0;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .poems-circle {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+            padding-bottom: 100px;
+        }
+
+        .poem-card {
+            height: 250px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .poem-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        .poem-card:hover .poem-inner {
+            transform: rotateY(180deg);
+        }
+
+        .poem-front, .poem-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(255,133,162,0.2);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .poem-front {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+            color: var(--primary-pink);
+        }
+
+        .poem-front::after {
+            content: 'Ouvre-moi ♥';
+            font-size: 0.8rem;
+            margin-top: 10px;
+            opacity: 0.6;
+        }
+
+        .poem-back {
+            background: linear-gradient(135deg, #ff85a2 0%, #ffb7c5 100%);
+            color: white;
+            transform: rotateY(180deg);
+            padding: 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .day-number {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4em;
+            background: linear-gradient(45deg, var(--primary-pink), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .love-message {
+            position: fixed;
+            bottom: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            color: var(--primary-pink);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 2px solid var(--soft-pink);
+            z-index: 1000;
+            transition: all 0.5s ease;
+        }
+
+        .heart {
+            position: fixed;
+            color: var(--primary-pink);
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.5;
+            animation: moveUp 4s linear forwards;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkleAnim 1s linear forwards;
+        }
+
+        @keyframes sparkleAnim {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+         </style>
+    </head>
+<body>
+    <h1 class="title">JE T'AIME GHITOUTA</h1>
+    <img src="https://i.ibb.co/5BhVFGy/IMG-3166.png" alt="Hello Kitty" class="kitty-logo">
+    
+    <div class="floating-hearts"></div>
+    <div class="love-message">Je t'aime plus que tout au monde ♥</div>
+    
+    <div class="poems-circle">
+<!-- Jour 1 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">1</span>
+        </div>
+        <div class="poem-back">
+            À chaque lever du soleil, je pense à toi,<br>
+            À ton sourire qui illumine mes journées,<br>
+            Tu es l'amour que j'ai toujours rêvé de vivre,<br>
+            Tu es celle qui me vivre a la place de survivre.
+        </div>
+    </div>
+</div>
+
+<!-- Jour 2 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">2</span>
+        </div>
+        <div class="poem-back">
+            Comme la lune, tu brilles,<br>
+            Illuminant meme mes nuits les plus sombre,<br>
+            Chaque fois que je ferme les yeux, c'est toi que je vois,<br>
+            enfaite ça a tojours etait toi.
+        </div>
+    </div>
+</div>
+
+<!-- Jour 3 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">3</span>
+        </div>
+        <div class="poem-back">
+            Ta lumière me guide a la sortie de ma grotte,<br>
+            Ta voix me motive a suivre ta lumière,<br>
+            Avec toi, j'ai appris a vivre, et a aimer,<br>
+            Avec toi, je souris vraiment.
+        </div>
+    </div>
+</div>
+
+<!-- Jour 4 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">4</span>
+        </div>
+        <div class="poem-back">
+            A chaque fois que mon coeur a mal,<br>
+            Ta voix le soulage ,<br>
+            Tu es ma raison de croire,<br>
+            En cet vie.
+        </div>
+    </div>
+</div>
+
+<!-- Jour 5 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">5</span>
+        </div>
+        <div class="poem-back">
+            Comme la musique, tu me fais sentir mieux,<br>
+            Mes sentiment pour toi, sont unique,<br>
+            Aussi unique que l'adn d'un humain,<br>
+            Aussi unique que toi.
+        </div>
+    </div>
+</div>
+
+<!-- Jour 6 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">6</span>
+        </div>
+        <div class="poem-back">
+            Tu es la lumière qui eclair ma vie,<br>
+            Je suis avec toi, et j'en suis ravie,<br>
+            Tu es le sourire qui me guérit,<br>
+            Et mon amour pour toi grandit.
+        </div>
+    </div>
+</div>
+
+<!-- Jour 7 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">7</span>
+        </div>
+        <div class="poem-back">
+            Ton amour me rend plus fort, mais me faibli aussi,<br>
+            Ton amoeur vaut plus que tout a mes yeux,<br>
+            J'ai enfin trouve ma safeplace, c'est tes bras,<br>
+            Avec toi, j'ai peur de la mort
+        </div>
+    </div>
+</div>
+
+    
+<!-- Jour 8 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">8</span>
+        </div>
+        <div class="poem-back">
+            Ton amour resteras mon prefere pour toujours,<br>
+            Ton amour est la quand tout s'effondre autour,<br>
+            Ton prenom est gravé sur mon coeur,<br>
+            Et resteras tout ma vie dans mon esprit.
+        </div>
+    </div>
+</div>
+
+<!-- Jour 9 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">9</span>
+        </div>
+        <div class="poem-back">
+            J'ai envie de t'aimer,<br>
+            Toute une vie,<br>
+            Et meme toute une mort,<br>
+            Tu es dans mes reves, et tu es dans mes 7 minute.
+        </div>
+    </div>
+</div>
+
+<!-- Jour 10 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">10</span>
+        </div>
+        <div class="poem-back">
+            Avec toi je suis partir sans retour,<br>
+            Avec mon bonheur sous forme d'amour,<br>
+            Avec toi, j'ai trouvé la vérité,<br>
+            Celle que l'amour existe.
+        </div>
+    </div>
+</div>
+
+<!-- Jour 11 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">11</span>
+        </div>
+        <div class="poem-back">
+            Pour toi j'ai tout fait,<br>
+            Pour toi j'ettouferai,<br>
+            Pour toi je ferai tout,<br>
+            Pour toi je ferai n'importque qu'elle preuve d'amour
+        </div>
+    </div>
+</div>
+
+<!-- Jour 12 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">12</span>
+        </div>
+        <div class="poem-back">
+            Ton ame et la mienne se sont attacher,<br>
+            Tellement attacher que je peux plus partir<br>
+            Avec toi je suis bien,<br>
+            Avec toi mon ame se sent bien
+        </div>
+    </div>
+</div>
+
+<!-- Jour 13 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">13</span>
+        </div>
+        <div class="poem-back">
+            Comme un soleil en ete ,<br>
+            Tu rechauffe mon cœur,<br>
+            Tu es tellement belle,<br>
+            Tellement que tu es la quand je ferme les yeux.
+        </div>
+    </div>
+</div>
+
+<!-- Jour 14 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">14</span>
+        </div>
+        <div class="poem-back">
+            Dans le livre de ma vie,<br>
+            Tu n'est pas seulement un chapitre<br>
+            Tu es le titre du livre,<br>
+            Ton prenom resonne dans ma tete.
+        </div>
+    </div>
+</div>
+
+<!-- Jour 15 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">15</span>
+        </div>
+        <div class="poem-back">
+            Tu es mon présent et mon avenir,<br>
+            Ma plus belle réalité,<br>
+            L'amour le plus pur et le plus sûr,<br>
+            Mon bonheur éternel.
+        </div>
+    </div>
+</div>
+
+<!-- Jour 16 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">16</span>
+        </div>
+        <div class="poem-back">
+            Chaque seconde qui passe,<br>
+            Mon amour pour toi grandit,<br>
+            Tu es la lumière de ma maison,<br>
+            Et je ne te quitterai jamais.
+        </div>
+    </div>
+</div>
+
+<!-- Jour 17 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">17</span>
+        </div>
+        <div class="poem-back">
+            Parmi des millions d'étoiles,<br>
+            Tu es celle qui brille le plus,<br>
+            De toutes les belles choses,<br>
+            Tu es ma merveille.
+        </div>
+    </div>
+</div>
+
+<!-- Jour 18 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">18</span>
+        </div>
+        <div class="poem-back">
+            Tu es la raison de mes jours,<br>
+            La muse de mes poèmes,<br>
+            Chaque battement me berce en mélodies,<br>
+            Et dans tes bras, je trouve mes thèmes.
+        </div>
+    </div>
+</div>
+
+<!-- Jour 19 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">19</span>
+        </div>
+        <div class="poem-back">
+            Tu es la fleur qui fleurit dans ma poitrine,<br>
+            Le manteau qui berce mon âme,<br>
+            Tu es un rêve qui ne se fane jamais,<br>
+            Mon amour pour toi grandit et grandit.
+        </div>
+    </div>
+</div>
+
+
+<!-- Jour 50 -->
+<div class="poem-card">
+    <div class="poem-inner">
+        <div class="poem-front">
+            <span class="day-number">20</span>
+        </div>
+        <div class="poem-back">
+            Comme un rayon de soleil dans la brume,<br>
+            Ton amour éclaire ma vie,<br>
+            Tu es mon rêve, ma plume,<br>
+            Et l'amour qui m'envahit.
+        </div>
+    </div>
+</div>
+
+    
+    <script>
+    // Floating hearts animation
+    function createEnhancedHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '♥';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        heart.style.transform = `rotateX(${Math.random() * 360}deg) rotateY(${Math.random() * 360}deg)`;
+        document.querySelector('.floating-hearts').appendChild(heart);
+        
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+    
+    setInterval(createEnhancedHeart, 300);
+    
+    // Enhanced sparkle effect
+    function createEnhancedSparkle(e) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = e.pageX + 'px';
+        sparkle.style.top = e.pageY + 'px';
+        sparkle.style.width = Math.random() * 15 + 5 + 'px';
+        sparkle.style.height = sparkle.style.width;
+        sparkle.style.transform = `rotate(${Math.random() * 360}deg) translateZ(${Math.random() * 50}px)`;
+        document.body.appendChild(sparkle);
+        
+        setTimeout(() => sparkle.remove(), 1500);
+    }
+    
+    document.addEventListener('mousemove', (e) => {
+        if(Math.random() > 0.8) { // Only create sparkles 20% of the time
+            createEnhancedSparkle(e);
+        }
+    });
+    
+    // Card flip functionality
+    document.querySelectorAll('.poem-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const inner = card.querySelector('.poem-inner');
+            inner.style.transform = inner.style.transform === 'rotateY(180deg)' 
+                ? 'rotateY(0deg)' 
+                : 'rotateY(180deg)';
+        });
+        
+        // Add 3D tilt effect to cards
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const angleX = (y - centerY) / 30;
+            const angleY = (centerX - x) / 30;
+            
+            card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+        });
+    });
+    
+    // Love message changer
+    const loveMessages = [
+        "Je t'aime plus que n'importe qui ♥",
+        "Je t'ai donne mon coeur  ♥",
+        "J'aime que ton ame, pas celle d'une autre ♥",
+        "Mes yeux brille pour toi ♥",
+        "Tu es ma princesse, la reine de ma vie ♥",
+        "Personne peut te remplacer ♥",
+        "Mon amour pour toi ne cesse de grandir ♥",
+        "Tu es ma motivation ♥",
+        "Je ne suis plus rien sans toi ♥",
+        "Je t'aime ghita ♥"
+    ];
+    
+    let currentMessageIndex = 0;
+    const loveMessageElement = document.querySelector('.love-message');
+    
+    setInterval(() => {
+        currentMessageIndex = (currentMessageIndex + 1) % loveMessages.length;
+        loveMessageElement.textContent = loveMessages[currentMessageIndex];
+    }, 3000);
+    </script>
+    </body></html>            
